@@ -232,6 +232,19 @@ vendor/bin/phpunit                            # Tests
 
 Admin-UI im Browser durchklicken: Login, CMS-Tree, Elemental-Editor, GridFields, FileUploads.
 
+**Bilder auf Handybreite prüfen.** Seit SS 4.11 haben alle `<img>` die Attribute `width` und `height`. Setzt das Theme
+nur `width: 100%` oder `max-width: 100%`, bleibt die Höhe aus dem Attribut stehen und das Bild wird gestaucht, meist nur
+mobil (lag-kunst-sh.de: 71 Bilder auf 9 Seiten). Ins Haupt-Stylesheet gehört deshalb:
+
+```scss
+img {
+    height: auto;
+}
+```
+
+Regeln mit Klasse (z. B. ein Logo mit fester Höhe) gelten weiter. Prüfen mit `bin/img-aspect-check <url>` aus
+hosting-automation oder in den DevTools bei 390 px Breite.
+
 **`public/_resources` (mit Unterstrich)** ist der neue Expose-Pfad in SS 6. Ältere Projekte haben `/public/resources` in `.gitignore` — ergänzen:
 
 ```gitignore
