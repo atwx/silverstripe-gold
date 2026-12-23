@@ -234,15 +234,16 @@ Admin-UI im Browser durchklicken: Login, CMS-Tree, Elemental-Editor, GridFields,
 
 **Bilder auf Handybreite prüfen.** Seit SS 4.11 haben alle `<img>` die Attribute `width` und `height`. Setzt das Theme
 nur `width: 100%` oder `max-width: 100%`, bleibt die Höhe aus dem Attribut stehen und das Bild wird gestaucht, meist nur
-mobil (lag-kunst-sh.de: 71 Bilder auf 9 Seiten). Ins Haupt-Stylesheet gehört deshalb:
+mobil (lag-kunst-sh.de: 71 Bilder auf 9 Seiten). Ans Ende des Haupt-Stylesheets gehört deshalb:
 
 ```scss
-img {
+:where(img[width][height]) {
     height: auto;
 }
 ```
 
-Regeln mit Klasse (z. B. ein Logo mit fester Höhe) gelten weiter. Prüfen mit `bin/img-aspect-check <url>` aus
+Nur Bilder mit beiden Attributen: Ein Logo mit nur `height="53"` bekommt seine Größe absichtlich daraus
+(moingenieure.de). `:where()` hat keine Spezifität, jede andere Bildregel des Themes gewinnt weiter. Prüfen mit `bin/img-aspect-check <url>` aus
 hosting-automation oder in den DevTools bei 390 px Breite.
 
 **`public/_resources` (mit Unterstrich)** ist der neue Expose-Pfad in SS 6. Ältere Projekte haben `/public/resources` in `.gitignore` — ergänzen:
